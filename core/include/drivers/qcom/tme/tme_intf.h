@@ -152,4 +152,60 @@ TEE_Result tme_get_arb_version_number(uint32_t sw_id,
 				      uint8_t *const oem_is_valid,
 				      uint8_t *const qti_is_valid);
 
+/*
+ * tme_hwkm_clear_key() - clear a key slot in TME HWKM.
+ */
+TEE_Result tme_hwkm_clear_key(TmeKID key_id,
+			      TmeExtendedErrorInfo *error_info);
+
+/*
+ * tme_hwkm_generate_key() - generate a key in TME HWKM.
+ */
+TEE_Result tme_hwkm_generate_key(TmeKID key_id, TmeKeyPolicy policy,
+				 TmeCredSlotId cred_slot,
+				 TmeExtendedErrorInfo *error_info);
+
+/*
+ * tme_hwkm_derive_key() - derive key via TME HWKM.
+ */
+TEE_Result tme_hwkm_derive_key(TmeKID key_id, TmeKDFSpec kdf_info,
+			       TmeCredSlotId cred_slot,
+			       TmeDisableOemId disable_oem_id,
+			       TmeExtendedErrorInfo *error_info);
+
+/*
+ * tme_hwkm_wrap_key() - wrap key via TME HWKM.
+ */
+TEE_Result tme_hwkm_wrap_key(TmeKID kw_key_id, TmeKID target_key_id,
+			     TmeCredSlotId cred_slot,
+			     TmeWrappedKey *wrapped,
+			     TmeExtendedErrorInfo *error_info);
+
+/*
+ * tme_hwkm_unwrap_key() - unwrap key via TME HWKM.
+ */
+TEE_Result tme_hwkm_unwrap_key(TmeKID key_id, TmeKID kw_key_id,
+			       TmeCredSlotId cred_slot,
+			       TmeWrappedKey wrapped,
+			       TmeExtendedErrorInfo *error_info);
+
+/*
+ * tme_hwkm_import_key() - import plaintext key via TME HWKM.
+ */
+TEE_Result tme_hwkm_import_key(TmeKID key_id, TmeKeyPolicy policy,
+			       TmePlaintextKey key_material,
+			       TmeCredSlotId cred_slot,
+			       TmeExtendedErrorInfo *error_info);
+
+/*
+ * tme_hwkm_broadcast_transport_key() - broadcast TP key via TME HWKM.
+ */
+TEE_Result tme_hwkm_broadcast_transport_key(TmeExtendedErrorInfo *error_info);
+
+/*
+ * tme_hwkm_clear_credential_slot() - clear HWKM credential slot.
+ */
+TEE_Result tme_hwkm_clear_credential_slot(TmeCredSlotId cred_slot,
+					  TmeExtendedErrorInfo *error_info);
+
 #endif /* DRIVERS_QCOM_TME_TME_INTF_H */

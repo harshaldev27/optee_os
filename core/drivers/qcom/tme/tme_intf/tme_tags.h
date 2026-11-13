@@ -9,6 +9,7 @@
 /* CBOR tags identifying TME operations and generic errors. */
 enum tme_msg_cbor_tag {
 	TME_MSG_CBOR_TAG_FUSE_READ = 301,
+	TME_MSG_CBOR_TAG_HWKM = 303,
 	TME_MSG_CBOR_TAG_UPDATE_ROLLBACK_VERSION = 307,
 	TME_MSG_CBOR_TAG_FUSE_WRITE_MULTIPLE = 316,
 	TME_MSG_CBOR_TAG_GET_ARB_VERSION = 328,
