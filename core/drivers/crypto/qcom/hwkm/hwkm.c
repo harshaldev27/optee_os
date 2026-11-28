@@ -52,18 +52,7 @@ static_assert(HW_UNIQUE_KEY_LENGTH <= HWKM_MAX_KEY_SIZE);
 	 HWKM_BBAC_BIT(HWKM_SLOT_MODEM_SKDK_L2)                 | \
 	 HWKM_BBAC_BIT(HWKM_SLOT_TPKEY_SLOT)                    | \
 	 HWKM_BBAC_BIT(HWKM_SLOT_TPKEY_ODD_SLOT)                | \
-	 HWKM_BBAC_BIT(24)                                      | \
-	 HWKM_BBAC_BIT(25)                                      | \
-	 HWKM_BBAC_BIT(26)                                      | \
-	 HWKM_BBAC_BIT(27)                                      | \
-	 HWKM_BBAC_BIT(28)                                      | \
-	 HWKM_BBAC_BIT(29)                                      | \
-	 HWKM_BBAC_BIT(30)                                      | \
-	 HWKM_BBAC_BIT(31))
-
-#define HWKM_BANK1_BBAC_1 \
-	(HWKM_BBAC_BIT(45)                                      | \
-	 HWKM_BBAC_BIT(46))
+	 HWKM_BBAC_BIT(HWKM_SLOT_MODEM_GENERAL_PURPOSE_SLOT1))
 
 static struct hwkm_drv_ctx hwkm_ctx = {
 	.hwkm_lock = MUTEX_INITIALIZER,
@@ -254,8 +243,6 @@ static TEE_Result hwkm_init(void)
 	// Allow Modem subsystem to access the HWKM bank1 slots
 	io_write32_off(base, HWKM_MASTER_BANK1_AC_REGS_OFFSET + HWKM_BANKn_AC_BBAC_0,
 		       HWKM_BANK1_BBAC_0);
-	io_write32_off(base, HWKM_MASTER_BANK1_AC_REGS_OFFSET + HWKM_BANKn_AC_BBAC_1,
-		       HWKM_BANK1_BBAC_1);
 
 	/*
 	 * Clear the spurious RSP_FIFO_FULL sticky bit.
