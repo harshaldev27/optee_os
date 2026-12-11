@@ -208,4 +208,12 @@ TEE_Result tme_hwkm_broadcast_transport_key(TmeExtendedErrorInfo *error_info);
 TEE_Result tme_hwkm_clear_credential_slot(TmeCredSlotId cred_slot,
 					  TmeExtendedErrorInfo *error_info);
 
+/*
+ * tme_hmac_sha() - calculate HMAC over caller-provided buffer using key slot.
+ */
+TEE_Result tme_hmac_sha(TMEHashAlgID_t hash_algo, TmeKID key_id,
+			const uint8_t *in_data, size_t in_data_size,
+			uint8_t *out_hmac, size_t *out_hmac_len,
+			TmeExtendedErrorInfo *error_info);
+
 #endif /* DRIVERS_QCOM_TME_TME_INTF_H */

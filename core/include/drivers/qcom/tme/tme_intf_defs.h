@@ -265,6 +265,16 @@ typedef uint32_t TmeKDFCryptoAlgo;
 
 typedef uint32_t TmeKDFSecurityContext;
 
+#define TME_HA_SHA256_SIZE	32U
+#define TME_HA_SHA384_SIZE	48U
+#define TME_HA_SHA512_SIZE	64U
+
+typedef uint32_t TMEHashAlgID_t;
+#define TME_HA_INVALID		0x00U
+#define TME_HA_SHA256		0x02U
+#define TME_HA_SHA384		0x03U
+#define TME_HA_SHA512		0x05U
+
 #define TME_KSC_SOCSecBootState		0x00000002U
 #define TME_KSC_SOCDebugState		0x00000004U
 #define TME_KSC_TMELifecycleState	0x00000008U
@@ -309,6 +319,19 @@ typedef struct {
 	uint32_t seq_kp_error_status1;
 	uint32_t seq_rsp_status;
 } __packed TmeExtendedErrorInfo;
+
+typedef struct {
+	uint32_t algorithm;
+	uint32_t data;
+	uint32_t dataSize;
+	uint32_t keyID;
+} __packed tmeShaReq_t;
+
+typedef struct {
+	TmeExtendedErrorInfo info;
+	uint8_t output[TME_HA_SHA512_SIZE];
+	uint32_t outputLen;
+} __packed tmeShaRsp_t;
 
 typedef struct {
 	uint32_t code;
