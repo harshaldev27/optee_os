@@ -9,6 +9,7 @@ srcs-y += ice.c
 ifeq ($(CFG_QCOM_HWKM_VER),2)
 srcs-y += v2/cmd.c
 srcs-y += v2/init.c
+srcs-y += v2/huk.c
 else
 srcs-y += v1/cmd.c
 srcs-y += v1/init.c

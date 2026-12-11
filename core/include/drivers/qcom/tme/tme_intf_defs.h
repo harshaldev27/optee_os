@@ -275,7 +275,7 @@ typedef uint32_t TMEHashAlgID_t;
 #define TME_KSC_SWContext		0x00000020U
 #define TME_KSC_ChildKeyPolicy		0x00000040U
 #define TME_KSC_MixingKey		0x00000080U
-
+#define TME_KSC_OEMMRCHash		0x00010000U
 
 typedef struct {
 	TmeKDFCryptoAlgo kdf_algo;

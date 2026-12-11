@@ -239,6 +239,8 @@ static void hwkm_fill_kdf_spec(TmeKDFSpec *kdfspec,
 	kdfspec->security_context |=
 		kdf->bsve.km_apps_secure_en ?
 		(TME_KSC_SOCSecBootState | TME_KSC_SOCDebugState) : 0U;
+	kdfspec->security_context |=
+		kdf->bsve.km_pk_hash_en ? TME_KSC_OEMMRCHash : 0U;
 
 	if (kdf->ctx_len) {
 		kdfspec->sw_context_length =
