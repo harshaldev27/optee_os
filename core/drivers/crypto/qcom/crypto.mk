@@ -12,4 +12,8 @@ CFG_HWKM_HUK_FUSE_REGION_DIGEST ?= 0x0
 # and L4 derivation steps, binding the HUK to the SKDK lineage in addition to
 # the UKDK. Defaults to y.
 CFG_HWKM_HUK_MIX_SKDK ?= y
+
+# Bind HUK derivation to PK hash security context bit in BSVE/KDF context.
+# Used for targets with HWKM v2.
+CFG_HWKM_V2_HUK_PK_HASH ?= y
 endif
