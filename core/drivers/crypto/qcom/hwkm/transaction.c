@@ -96,6 +96,18 @@ static int run_fifo_transaction(vaddr_t bank0_base,
 	return HWKM_SUCCESS;
 }
 
+#if (CFG_QCOM_HWKM_VER == 2)
+static int master_run_transaction(const uint32_t *cmd, size_t cmd_words,
+				  uint32_t *rsp, size_t rsp_words)
+{
+	(void)cmd;
+	(void)cmd_words;
+	(void)rsp;
+	(void)rsp_words;
+
+	return HWKM_ERR_NOT_SUPPORTED;
+}
+#else
 static int master_run_transaction(const uint32_t *cmd, size_t cmd_words,
 				  uint32_t *rsp, size_t rsp_words)
 {
@@ -108,6 +120,7 @@ static int master_run_transaction(const uint32_t *cmd, size_t cmd_words,
 	return run_fifo_transaction(ctx->base + HWKM_MASTER_BANK0_REGS_OFFSET,
 				    cmd, cmd_words, rsp, rsp_words);
 }
+#endif
 
 static int gpce_run_transaction(const uint32_t *cmd, size_t cmd_words,
 				uint32_t *rsp, size_t rsp_words)

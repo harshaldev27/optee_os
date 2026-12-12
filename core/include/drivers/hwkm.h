@@ -11,7 +11,17 @@
 #include <tee_api_types.h>
 #include <types_ext.h>
 
+#if !defined(CFG_QCOM_HWKM_VER)
+#define CFG_QCOM_HWKM_VER 1
+#endif
+
+#if (CFG_QCOM_HWKM_VER == 1)
 #include <drivers/hwkm_defs_v1.h>
+#elif (CFG_QCOM_HWKM_VER == 2)
+#include <drivers/hwkm_defs_v2.h>
+#else
+#error "Unsupported CFG_QCOM_HWKM_VER"
+#endif
 
 struct hwkm_key_policy {
 	/* TZ may issue commands against this slot. */
@@ -22,6 +32,8 @@ struct hwkm_key_policy {
 	bool km_by_modem_allowed;
 	/* SPU may use this slot. */
 	bool km_by_spu_allowed;
+	/* TME internal users (HW/FW) may use this slot. */
+	bool km_by_tme_allowed;
 	/* Only algorithm permitted for this key. */
 	enum hwkm_algo alg_allowed;
 	/* Key may be used for encryption. */
@@ -42,6 +54,8 @@ struct hwkm_key_policy {
 	enum hwkm_key_destination hw_destination;
 	/* Allow wrapping under TPKEY. */
 	bool wrap_with_tpkey_allowed;
+	/* Lineage (encoding/version is selected by hwkm_defs_v*.h). */
+	enum hwkm_key_lineage key_lineage;
 };
 
 struct hwkm_bsve {
@@ -63,7 +77,9 @@ struct hwkm_bsve {
 	bool km_child_key_policy_en;
 	/* Include the mixing-key slot value in the KDF. */
 	bool km_mks_en;
-	/* Fuse regions hashed into KDF. */
+	/* Bind derivation to PK hash measurement in KDF context. */
+	bool km_pk_hash_en;
+	/* Fuse regions hashed into KDF (v1 only). */
 	uint64_t km_fuse_region_sha_digest_en;
 };
 
@@ -107,6 +123,8 @@ struct hwkm_kdf_cmd {
 	struct hwkm_bsve bsve;
 	uint8_t ctx[HWKM_MAX_CTX_SIZE];
 	size_t ctx_len;
+	uint8_t salt[HWKM_MAX_SALT_SIZE];
+	size_t salt_len;
 };
 
 struct hwkm_set_tpkey_cmd {
