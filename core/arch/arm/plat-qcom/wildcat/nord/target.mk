@@ -18,3 +18,13 @@ $(call force,CFG_QCOM_CMD_DB,y)
 endif
 
 CFG_QCOM_TLMM ?= y
+
+CFG_QCOM_HWKM_VER := 2
+CFG_QCOM_HWKM ?= y
+
+ifeq ($(CFG_QCOM_HWKM),y)
+ifeq ($(CFG_QCOM_HWKM_VER),2)
+# HWKM v2 requires communication with TME
+$(call force,CFG_QCOM_TME_INTF,y)
+endif
+endif

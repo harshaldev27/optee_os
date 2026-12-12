@@ -29,4 +29,7 @@
 #define TLMM_BASE			UL(0x0f000000)
 #define TLMM_BASE_SIZE			UL(0x01000000)
 
+#define HWKM_ICE_BASE                   HWKM_UFS_MEM_ICE_BASE
+#define HWKM_ICE_SIZE                   HWKM_UFS_MEM_ICE_SIZE
+
 #endif /* TARGET_CONFIG_H */
