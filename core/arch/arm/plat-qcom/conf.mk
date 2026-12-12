@@ -19,6 +19,8 @@ $(call force,CFG_CORE_RESERVED_SHM,n)
 $(call force,CFG_CRYPTO_WITH_CE,y)
 $(call force,CFG_HW_UNIQUE_KEY_LENGTH,32)
 
+CFG_QCOM_HWKM_VER ?= 1
+
 CFG_QCOM_GENI_UART ?= y
 
 # The GENI UART is shared with the Linux kernel and an excessively long

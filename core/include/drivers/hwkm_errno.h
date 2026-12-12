@@ -29,7 +29,17 @@ struct hwkm_err_desc {
 
 #define HWKM_ERR_ENTRY(m) { .status = (m), .name = #m }
 
+#if !defined(CFG_QCOM_HWKM_VER)
+#define CFG_QCOM_HWKM_VER 1
+#endif
+
+#if (CFG_QCOM_HWKM_VER == 1)
 #include <drivers/hwkm_errno_v1.h>
+#elif (CFG_QCOM_HWKM_VER == 2)
+#include <drivers/hwkm_errno_v2.h>
+#else
+#error "Unsupported CFG_QCOM_HWKM_VER"
+#endif
 
 static inline const char *hwkm_err2str(uint32_t status)
 {

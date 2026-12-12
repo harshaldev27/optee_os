@@ -22,7 +22,9 @@
 #include <trace.h>
 #include <util.h>
 
+#if (CFG_QCOM_HWKM_VER == 1)
 register_phys_mem_pgdir(MEM_AREA_IO_SEC, HWKM_MASTER_BASE, HWKM_MASTER_SIZE);
+#endif
 register_phys_mem_pgdir(MEM_AREA_IO_SEC, HWKM_CRYPTO0_BASE, HWKM_CRYPTO0_SIZE);
 register_phys_mem_pgdir(MEM_AREA_IO_SEC, HWKM_ICE_BASE, HWKM_ICE_SIZE);
 
@@ -227,11 +229,13 @@ static TEE_Result hwkm_driver_init(void)
 	struct tee_hw_unique_key huk = { };
 	TEE_Result res = TEE_ERROR_GENERIC;
 
+#if (CFG_QCOM_HWKM_VER == 1)
 	hwkm_ctx.base = (vaddr_t)phys_to_virt(HWKM_MASTER_BASE, MEM_AREA_IO_SEC,
 					      HWKM_MASTER_SIZE);
 	if (!hwkm_ctx.base)
 		return TEE_ERROR_GENERIC;
 
+#endif
 	res = hwkm_master_init(hwkm_ctx.base);
 	if (res) {
 		EMSG("hwkm: init failed: 0x%08"PRIx32, res);
