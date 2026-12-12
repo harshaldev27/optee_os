@@ -131,4 +131,7 @@
  */
 #endif /* CFG_QCOM_QFPROM_FUSEPROV */
 
+#define HWKM_ICE_BASE                   HWKM_UFS_MEM_ICE_BASE
+#define HWKM_ICE_SIZE                   HWKM_UFS_MEM_ICE_SIZE
+
 #endif /* TARGET_CONFIG_H */

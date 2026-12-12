@@ -52,7 +52,7 @@ CFG_CORE_EL3_SPMC ?= y
 # functions that can communicate with TME. The messages are sent to TME
 # through TF-A, so it needs CFG_QCOM_EL3_LSP_COMM. It is off by default
 # as it also needs CFG_CORE_EL3_SPMC.
-CFG_QCOM_TME_INTF ?= n
+CFG_QCOM_TME_INTF ?= y
 ifeq ($(CFG_QCOM_TME_INTF),y)
 $(call force,CFG_QCBOR,y)
 $(call force,CFG_QCOM_EL3_LSP_COMM,y)
@@ -74,4 +74,14 @@ CFG_QCOM_QFPROM_FUSEPROV ?= n
 ifeq ($(CFG_QCOM_QFPROM_FUSEPROV),y)
 CFG_QCOM_PROVISION_BACKEND ?= tme
 CFG_QCOM_PROVISION_SEC_ELF_V3 ?= y
+endif
+
+CFG_QCOM_HWKM_VER := 2
+CFG_QCOM_HWKM ?= y
+
+ifeq ($(CFG_QCOM_HWKM),y)
+ifeq ($(CFG_QCOM_HWKM_VER),2)
+# HWKM v2 requires communication with TME
+$(call force,CFG_QCOM_TME_INTF,y)
+endif
 endif

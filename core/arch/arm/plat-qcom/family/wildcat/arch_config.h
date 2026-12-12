@@ -9,4 +9,11 @@
 #define AOP_MSG_RAM_BASE                UL(0x0C300000)
 #define AOP_MSG_RAM_SIZE                UL(0x00100000)
 #define AOP_BOOT_COOKIE_SECTION         UL(0xf)
+
+#define HWKM_CRYPTO0_BASE		UL(0x01dc0000)
+#define HWKM_CRYPTO0_SIZE		UL(0x00040000)
+
+#define HWKM_UFS_MEM_ICE_BASE           UL(0x01d48000)
+#define HWKM_UFS_MEM_ICE_SIZE           UL(0x00018000)
+
 #endif /* ARCH_CONFIG_H */
